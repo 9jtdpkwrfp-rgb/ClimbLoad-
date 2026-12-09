@@ -1,12 +1,3 @@
-VERIFICHE ESEGUITE — CrimpClinic 2.3.0
-
-Superate:
-- Sintassi Node.js; core.js identico alla versione 2.2.0.
-- Test UI Chromium su HTML incorporato, archivio simulato in memoria, dati di prova inclusi record legacy Board: Home e tre grafici di ogni disciplina, filtro, mese a sei settimane, tema chiaro/scuro; zero errori JS non gestiti.
-- Viewport 375x812, 390x844, 402x874 e 430x932: Home (anche sei righe), statistiche e registrazione trave standard con elenco chiuso senza scroll. Calendario con tre blocchi a 390x844 senza scroll.
-- Con safe area simulata (47 px sopra, 34 px sotto): Home a sei righe e statistiche rientrano a 390x844, 402x874 e 430x932. A 375x812 Home a sei righe necessita di lieve scroll; a 320x568 lo scroll è necessario. Liste lunghe, avvisi e dettagli aperti possono richiedere scroll.
-- Cursore da tastiera: RPE 10 con 10 segmenti, 35 kg/mano, 3 x 5 x 3 s, 2 mani, peso 70 kg = 900 UA; RPE 9 = 810 UA; salvataggio, reset RPE non confermato, elenco espandibile.
-
-NON verificate:
-- Safari/iPhone reale, persistenza reale IndexedDB e funzionamento offline su HTTPS. Navigazione al server di test bloccata dall'ambiente: archivio UI simulato, non prova di persistenza reale.
-- Prima di aggiornare esportare backup JSON. Verificare su iPhone storico e modalità aereo.
+CrimpClinic 2.3.1 — prove locali
+Node --check: app.js, sw.js superati.
+Chromium: totale mensile 2545 UA, 7 giorni nella Home, 2 settimane con dati e settimane future vuote, selezione del giorno e passaggio al calendario mensile verificati. Tre grafici in entrambe le discipline; Home senza scorrimento alle dimensioni 375×812, 390×844, 402×874 e 430×932 nelle condizioni standard del test. Statistiche arrampicata: grafici più grandi, leggero scorrimento per distribuzione. Nessun errore JavaScript non gestito. Test con storage simulato; aree di sicurezza iOS, persistenza reale e offline non verificati.
