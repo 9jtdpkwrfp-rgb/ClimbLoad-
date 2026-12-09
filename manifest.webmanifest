@@ -2,13 +2,13 @@
   "id": "./",
   "name": "CrimpClinic",
   "short_name": "CrimpClinic",
-  "description": "Diario personale di allenamento: boulder, board e trave.",
+  "description": "Diario personale di allenamento: boulder, circuiti/lead e trave.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#131416",
-  "theme_color": "#131416",
+  "background_color": "#000000",
+  "theme_color": "#0e0f11",
   "icons": [
     {
       "src": "icon-192.png",

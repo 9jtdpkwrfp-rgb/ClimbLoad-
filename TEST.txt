@@ -1,11 +1,12 @@
-VERIFICHE ESEGUITE — CrimpClinic 2.1.0
+VERIFICHE ESEGUITE — CrimpClinic 2.2.0
 
 Superate:
-- Sintassi JavaScript: core.js, app.js, sw.js (Node.js).
-- Compatibilità: stato iniziale e normalizzazione backup v2 identici alla versione ClimbLoad; test di carico arrampicata 40 × 5 = 200 UA. Il codice di dominio è invariato salvo il commento di intestazione.
-- Chromium, viewport mobile 390 × 844: schermata di avvio, pulsante Entra, intestazione, navigazione impostazioni e statistiche, dati demo, registrazione arrampicata e trave, cambio tema. Nessun errore JavaScript non gestito.
-- Identificativi IndexedDB, localStorage, manifest id, start_url e schema backup mantenuti; cache applicativa aggiornata e nuovi asset inclusi.
+- Sintassi Node.js di app.js, core.js, sw.js.
+- Calcoli di dominio: 40 movimenti x RPE 5 = 200 UA; trave 35 kg/mano, peso 70 kg, 3 x 5 x 3 s, 2 mani, RPE 8 = 720 UA trave.
+- Backup v2 con Board conservato; esportazione CSV con Circuiti/Lead; secondi decimali e RPE obbligatorio.
+- Chromium simulazione mobile 390 x 844: avvio, ordine grafici e calendario, registrazione Circuiti/Lead (40 x 7 = 280 UA), trave (35 kg, 3 x 5 x 2,5 s x 2 mani, RPE 8 = 600 UA trave), valori personalizzati, reset RPE, giorno misto, dettaglio, modifica e temi chiaro/scuro, statistiche; nessun errore JavaScript non gestito.
 
 NON verificate:
-- Installazione PWA su HTTPS, aggiornamento effettivo del service worker, persistenza dopo riapertura, download/importazione fisici dei backup e funzionamento offline su iPhone. Il browser di test blocca l'accesso a localhost; le prove UI sono state condotte in memoria.
-- Prima di aggiornare l'installazione esistente, esportare un backup JSON e verificare la riapertura e il funzionamento offline su iPhone. Pubblicare nello stesso percorso HTTPS.
+- Server locale bloccato dall'ambiente di test; UI verificata in memoria tramite HTML incorporato.
+- Service worker attivo su HTTPS, persistenza IndexedDB dopo riapertura, installazione e offline su Safari/iPhone reale.
+- Prima di aggiornare, salvare backup JSON. Verificare su iPhone storico e modalità aereo.

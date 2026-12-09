@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const TYPES=['Boulder','Board','Trave'], MODES=['Alzate da terra','Sospensioni','Repeaters'];
+const typeLabel=t=>t==='Board'?'Circuiti/Lead':t;
 const COLORS={climb:'#FF8038',trave:'#BFC5CF'};
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateFrom=s=>new Date(s+'T12:00:00');
@@ -44,8 +45,8 @@ function normalizeBackup(o){
 function csv(records){
  const cols=['Data','ID','Disciplina','Esercizio','Movimenti','RPE_locale','Kg_per_mano','Serie','Rip_per_serie_per_mano','Secondi_per_rip','Mani','Peso_corporeo_kg','Intensita_riferimento_percento','Tempo_s_mano','Forza_tempo_kgf_s','Carico_esterno_normalizzato','Carico_arrampicata_UA','Carico_trave_UA'];
  const q=v=>{if(v===null||v===undefined)return '';if(typeof v==='number')return String(v).replace('.',',');let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
- return '\uFEFF'+[cols.join(';'),...records.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{let t=r.type==='Trave';return [r.date,r.id,r.type,t?r.mode:'',t?'':r.moves,r.rpe,t?r.kg:'',t?r.sets:'',t?r.reps:'',t?r.seconds:'',t?r.hands:'',t?r.bw:'',t?relative(r)*100:'',t?timeHands(r):'',t?r.kg*timeHands(r):'',t?volume(r):'',t?'':load(r),t?load(r):''].map(q).join(';')})].join('\r\n');
+ return '\uFEFF'+[cols.join(';'),...records.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{let t=r.type==='Trave';return [r.date,r.id,typeLabel(r.type),t?r.mode:'',t?'':r.moves,r.rpe,t?r.kg:'',t?r.sets:'',t?r.reps:'',t?r.seconds:'',t?r.hands:'',t?r.bw:'',t?relative(r)*100:'',t?timeHands(r):'',t?r.kg*timeHands(r):'',t?volume(r):'',t?'':load(r),t?load(r):''].map(q).join(';')})].join('\r\n');
 }
-const api={TYPES,MODES,COLORS,dateKey,dateFrom,addDays,today,validDate,weekStart,format,fmtDate,timeHands,relative,volume,load,summary,validRecord,newDraft,makeRecord,defaultState,normalizeBackup,csv,isColor};
+const api={TYPES,MODES,typeLabel,COLORS,dateKey,dateFrom,addDays,today,validDate,weekStart,format,fmtDate,timeHands,relative,volume,load,summary,validRecord,newDraft,makeRecord,defaultState,normalizeBackup,csv,isColor};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CL=api;
 })(globalThis);

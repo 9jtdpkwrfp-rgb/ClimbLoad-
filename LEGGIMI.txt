@@ -1,4 +1,4 @@
-CRIMPCLINIC — PWA personale, v2.1.0
+CRIMPCLINIC — PWA personale, v2.2.0
 
 INSTALLAZIONE SU IPHONE
 1. Estrai lo ZIP. Pubblica i file contenuti nella cartella climbload su un hosting statico HTTPS (ad esempio GitHub Pages o Netlify). Il file index.html deve trovarsi nella radice pubblicata. Non pubblicare mai i backup JSON/CSV con i tuoi dati.
@@ -12,7 +12,7 @@ ANTEPRIMA / COMPUTER
 Per eseguire il pacchetto in locale: apri un terminale nella cartella climbload, esegui `python3 -m http.server 8000`, poi apri http://localhost:8000. Il service worker richiede HTTPS o localhost. Il file singolo CrimpClinic_Anteprima.html, fornito separatamente, è una versione autonoma per browser; non installabile come PWA e non condivide necessariamente l'archivio con la versione HTTPS. Il comportamento di salvataggio dei file locali dipende dal browser.
 
 USO
-- Home: settimana di calendario lunedì–domenica, carico arrampicata in grande e carico trave più piccolo, calendario a celle bicolori per giorni misti; scala relativa al mese separata per disciplina.
+- Home: settimana di calendario lunedì–domenica, due grafici del carico a curve morbide, seguiti dal calendario mensile heatmap con celle bicolori diagonali per giorni misti; scala relativa al mese separata per disciplina.
 - +: apre o riprende la registrazione. Il calendario permette l'inserimento retroattivo. Ogni giorno raggruppa i blocchi di tutte le attività. È possibile modificare/eliminare ogni blocco o eliminare il giorno. Termina allenamento chiude il blocco in preparazione; i blocchi già registrati sono salvati automaticamente.
 - Statistiche: ultimi 7, 30, 90 o 365 giorni. Per 30/90/365 giorni i grafici aggregano in intervalli di 3/7/30 giorni. Le curve sono interpolazioni grafiche, non nuove misure. I giorni senza dati RPE sono lasciati vuoti.
 - Impostazioni: nome, peso, tema, palette predefinite e colore libero per entrambe le discipline; tonalità adattate al contrasto del tema. Export CSV con separatore punto e virgola, decimale a virgola; backup JSON completo. Non ci sono modelli né timer.
@@ -25,4 +25,7 @@ PRIVACY E LIMITI
 IndexedDB è l'archivio principale; localStorage è un ripiego se IndexedDB non è disponibile. In assenza di entrambi l'app segnala esplicitamente che i dati sono temporanei. Non inserire dati reali finché non hai verificato salvataggio e offline sulla tua installazione iPhone. Non modificare la provenienza URL una volta avviato il diario, senza esportare e reimportare un backup.
 
 AGGIORNAMENTO DA CLIMBLOAD
-Pubblica questi file nello stesso percorso HTTPS della versione precedente. Gli identificativi dell’archivio e il formato backup v2 sono mantenuti. Esporta comunque un backup prima di aggiornare. L’icona e il nome della PWA già installata potrebbero richiedere una nuova aggiunta alla Home; verifica prima il backup. Il tema chiaro usa un arancione del marchio più scuro per leggibilità. La schermata fotografica si chiude automaticamente o con Entra; nessun account.
+Pubblica questi file nello stesso percorso HTTPS della versione precedente. Gli identificativi dell’archivio e il formato backup v2 sono mantenuti. Esporta comunque un backup prima di aggiornare. L’icona e il nome della PWA già installata potrebbero richiedere una nuova aggiunta alla Home; verifica prima il backup. Il tema chiaro usa un arancione del marchio più scuro per leggibilità. Schermata di avvio nera con logo e scritta, 500 ms. Nessun account.
+
+VERSIONE 2.2
+Board viene mostrato come Circuiti/Lead ovunque, incluso CSV; il codice interno Board e lo schema backup v2 sono conservati per compatibilità. Arrampicata: movimenti e RPE affiancati; RPE a tendina. Trave: kg manuali, serie 1–15, ripetizioni 1–30, secondi 1–30 più 40, 45, 50, 60, 90, 120; Altro permette valori liberi validi. RPE trave su cursore intero 0–10, da confermare ogni blocco. I grafici mantengono le UA reali e le scale separate; la heatmap usa il massimo mensile di ogni disciplina, non soglie cliniche.
