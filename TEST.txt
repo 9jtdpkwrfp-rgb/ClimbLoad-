@@ -1,12 +1,12 @@
-VERIFICHE ESEGUITE — CrimpClinic 2.2.0
+VERIFICHE ESEGUITE — CrimpClinic 2.3.0
 
 Superate:
-- Sintassi Node.js di app.js, core.js, sw.js.
-- Calcoli di dominio: 40 movimenti x RPE 5 = 200 UA; trave 35 kg/mano, peso 70 kg, 3 x 5 x 3 s, 2 mani, RPE 8 = 720 UA trave.
-- Backup v2 con Board conservato; esportazione CSV con Circuiti/Lead; secondi decimali e RPE obbligatorio.
-- Chromium simulazione mobile 390 x 844: avvio, ordine grafici e calendario, registrazione Circuiti/Lead (40 x 7 = 280 UA), trave (35 kg, 3 x 5 x 2,5 s x 2 mani, RPE 8 = 600 UA trave), valori personalizzati, reset RPE, giorno misto, dettaglio, modifica e temi chiaro/scuro, statistiche; nessun errore JavaScript non gestito.
+- Sintassi Node.js; core.js identico alla versione 2.2.0.
+- Test UI Chromium su HTML incorporato, archivio simulato in memoria, dati di prova inclusi record legacy Board: Home e tre grafici di ogni disciplina, filtro, mese a sei settimane, tema chiaro/scuro; zero errori JS non gestiti.
+- Viewport 375x812, 390x844, 402x874 e 430x932: Home (anche sei righe), statistiche e registrazione trave standard con elenco chiuso senza scroll. Calendario con tre blocchi a 390x844 senza scroll.
+- Con safe area simulata (47 px sopra, 34 px sotto): Home a sei righe e statistiche rientrano a 390x844, 402x874 e 430x932. A 375x812 Home a sei righe necessita di lieve scroll; a 320x568 lo scroll è necessario. Liste lunghe, avvisi e dettagli aperti possono richiedere scroll.
+- Cursore da tastiera: RPE 10 con 10 segmenti, 35 kg/mano, 3 x 5 x 3 s, 2 mani, peso 70 kg = 900 UA; RPE 9 = 810 UA; salvataggio, reset RPE non confermato, elenco espandibile.
 
 NON verificate:
-- Server locale bloccato dall'ambiente di test; UI verificata in memoria tramite HTML incorporato.
-- Service worker attivo su HTTPS, persistenza IndexedDB dopo riapertura, installazione e offline su Safari/iPhone reale.
-- Prima di aggiornare, salvare backup JSON. Verificare su iPhone storico e modalità aereo.
+- Safari/iPhone reale, persistenza reale IndexedDB e funzionamento offline su HTTPS. Navigazione al server di test bloccata dall'ambiente: archivio UI simulato, non prova di persistenza reale.
+- Prima di aggiornare esportare backup JSON. Verificare su iPhone storico e modalità aereo.

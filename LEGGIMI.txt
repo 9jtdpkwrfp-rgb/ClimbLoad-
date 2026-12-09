@@ -1,4 +1,4 @@
-CRIMPCLINIC — PWA personale, v2.2.0
+CRIMPCLINIC — PWA personale, v2.3.0
 
 INSTALLAZIONE SU IPHONE
 1. Estrai lo ZIP. Pubblica i file contenuti nella cartella climbload su un hosting statico HTTPS (ad esempio GitHub Pages o Netlify). Il file index.html deve trovarsi nella radice pubblicata. Non pubblicare mai i backup JSON/CSV con i tuoi dati.
@@ -29,3 +29,9 @@ Pubblica questi file nello stesso percorso HTTPS della versione precedente. Gli 
 
 VERSIONE 2.2
 Board viene mostrato come Circuiti/Lead ovunque, incluso CSV; il codice interno Board e lo schema backup v2 sono conservati per compatibilità. Arrampicata: movimenti e RPE affiancati; RPE a tendina. Trave: kg manuali, serie 1–15, ripetizioni 1–30, secondi 1–30 più 40, 45, 50, 60, 90, 120; Altro permette valori liberi validi. RPE trave su cursore intero 0–10, da confermare ogni blocco. I grafici mantengono le UA reali e le scale separate; la heatmap usa il massimo mensile di ogni disciplina, non soglie cliniche.
+
+NOVITÀ 2.3.0
+- Home: grafici settimanali distinti e calendario mensile heatmap in formato compatto adattivo, riepilogo del giorno apribile in Calendario.
+- Registrazione: controlli più compatti, blocchi del giorno espandibili. Slider RPE trave da 0 a 10, con segmenti e colore dinamico; il colore esprime solo lo sforzo percepito, non il rischio di infortunio. L'RPE non è confermato automaticamente.
+- Statistiche: trave limitata a carico, tempo totale s-mano e RPE medio ponderato; arrampicata conserva le metriche e la distribuzione Boulder/Circuiti-Lead. Le altre metriche della trave non sono cancellate dall'archivio né dal CSV.
+- Su schermi piccoli, con testo ingrandito, avvisi o liste espanse, resta disponibile lo scorrimento. Gli algoritmi e gli identificativi dell'archivio non cambiano.

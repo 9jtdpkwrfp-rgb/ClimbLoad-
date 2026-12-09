@@ -1,4 +1,4 @@
-# CrimpClinic 2.2.0
+# CrimpClinic 2.3.0
 
 Diario personale PWA per boulder, circuiti/lead e trave.
 
