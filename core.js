@@ -1,4 +1,4 @@
-/* ClimbLoad: pure domain functions, no network dependencies. */
+/* CrimpClinic: pure domain functions, no network dependencies. */
 (function(root){
 'use strict';
 const TYPES=['Boulder','Board','Trave'], MODES=['Alzate da terra','Sospensioni','Repeaters'];

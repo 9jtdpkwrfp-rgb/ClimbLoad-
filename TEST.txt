@@ -1,0 +1,11 @@
+VERIFICHE ESEGUITE — CrimpClinic 2.1.0
+
+Superate:
+- Sintassi JavaScript: core.js, app.js, sw.js (Node.js).
+- Compatibilità: stato iniziale e normalizzazione backup v2 identici alla versione ClimbLoad; test di carico arrampicata 40 × 5 = 200 UA. Il codice di dominio è invariato salvo il commento di intestazione.
+- Chromium, viewport mobile 390 × 844: schermata di avvio, pulsante Entra, intestazione, navigazione impostazioni e statistiche, dati demo, registrazione arrampicata e trave, cambio tema. Nessun errore JavaScript non gestito.
+- Identificativi IndexedDB, localStorage, manifest id, start_url e schema backup mantenuti; cache applicativa aggiornata e nuovi asset inclusi.
+
+NON verificate:
+- Installazione PWA su HTTPS, aggiornamento effettivo del service worker, persistenza dopo riapertura, download/importazione fisici dei backup e funzionamento offline su iPhone. Il browser di test blocca l'accesso a localhost; le prove UI sono state condotte in memoria.
+- Prima di aggiornare l'installazione esistente, esportare un backup JSON e verificare la riapertura e il funzionamento offline su iPhone. Pubblicare nello stesso percorso HTTPS.
